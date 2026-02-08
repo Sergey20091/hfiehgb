@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка подключения</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .error-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .error-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        .error-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .error-message {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        .retry-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .retry-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-icon">⚠️</div>
+        <div class="error-title">Ошибка подключения</div>
+        <div class="error-message">
+            Не удалось подключиться к серверу приложения.<br>
+            Проверьте, что все зависимости установлены корректно.
+        </div>
+        <button class="retry-btn" onclick="retryConnection()">
+            🔄 Попробовать снова
+        </button>
+        <div class="status">
+            Попытка подключения...
+        </div>
+    </div>
+
+    <script>
+        function retryConnection() {
+            document.querySelector('.status').textContent = 'Переподключение...';
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        // Автоматическая попытка переподключения
+        setInterval(() => {
+            fetch('http://localhost:5000')
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = 'http://localhost:5000';
+                    }
+                })
+                .catch(() => {
+                    // Сервер еще не готов
+                });
+        }, 3000);
+    </script>
+</body>
+</html>

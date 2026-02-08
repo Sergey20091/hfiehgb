@@ -1,0 +1,19 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Сергей",
+      "sessionid": "xrdpf6ew57p20y6mkfz5wuni1l1k0mzj",
+      "cookies": "_ym_uid=1234567890; sessionid=xrdpf6ew57p20y6mkfz5wuni1l1k0mzj; _ym_isad=1",
+      "is_active": true
+    },
+    {
+      "id": 2,
+      "name": " Сергей",
+      "sessionid": "1pexdo5lqcnd4byuzw1zysiv8u43uhm6",
+      "cookies": "_ym_uid=1766824475151617405; _ym_d=1766824475; _ym_isad=2; _ym_visorc=b; sessionid=1pexdo5lqcnd4byuzw1zysiv8u43uhm6",
+      "is_active": true
+    }
+  ],
+  "current_user": 2
+}
